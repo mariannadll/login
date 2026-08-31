@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Simples</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <form id="loginForm">
+    <h2>Login</h2>
+
+    <label>E-mail:</label>
+    <input type="email" id="email" placeholder="exemplo@email.com">
+    <span id="emailMsg" class="erro"></span>
+
+    <label>Senha:</label>
+    <div class="senha-box">
+      <input type="password" id="senha" placeholder="Digite sua senha">
+      <button type="button" id="btnMostrar">👁️</button>
+    </div>
+    <span id="senhaMsg" class="erro"></span>
+
+    <button type="submit">Entrar</button>
+  </form>
+
+  <script src="script.js"></script>
+
+
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+  background-color: #f4f4f4;
+}
+
+form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.senha-box {
+  display: flex;
+}
+
+.senha-box input {
+  flex: 1;
+}
+
+.erro {
+  color: red;
+  font-size: 12px;
+
+
+
+
+const email = document.getElementById('email');
+const senha = document.getElementById('senha');
+const btnMostrar = document.getElementById('btnMostrar');
+const form = document.getElementById('loginForm');
+
+// 1. Mostrar/Esconder Senha (Máscara)
+btnMostrar.addEventListener('click', () => {
+  if (senha.type === 'password') {
+    senha.type = 'text';
+  } else {
+    senha.type = 'password';
+  }
+});
+
+// 2. Validação ao tentar enviar o formulário
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); // Impede a página de recarregar
+  
+  let valido = true;
+  
+  // Limpa mensagens anteriores
+  document.getElementById('emailMsg').textContent = '';
+  document.getElementById('senhaMsg').textContent = '';
+
+  // Valida e-mail (verifica se tem '@' e '.')
+  if (!email.value.includes('@') || !email.value.includes('.')) {
+    document.getElementById('emailMsg').textContent = 'Digite um e-mail válido!';
+    valido = false;
+  }
+
+  // Valida senha
+  if (senha.value.trim() === '') {
+    document.getElementById('senhaMsg').textContent = 'Digite sua senha!';
+    valido = false;
+  }
+
+  // Sucesso
+  if (valido) {
+    alert('Login realizado com sucesso!');
+
+  }
+});
+}
+</body>
+</html>
+
+
+
+
